@@ -55,9 +55,10 @@ pip install -r requirements.txt
 
 **4. Adicione a base do case** (não versionada)
 
-Copie o conteúdo de `base_candidato/` para `dados/entrada/`:
+Descompacte `base_candidato.zip` e cole a pasta `base_candidato` inteira dentro de `dados/entrada/`,
+sem renomear nem mover arquivos:
 ```
-dados/entrada/comprovantes/  pedidos/  treino/  centros_de_custo.xlsx
+dados/entrada/base_candidato/
 ```
 
 **5. Configure o GPT (opcional)**
@@ -123,7 +124,7 @@ agente/comprovante_pdf.py  PDF do comprovante com conta mascarada
 agente/chat.html, chat.js  interface do chat
 tests/                     testes automatizados
 docs/                      arquitetura, qualidade de dados, uso de IA e custo
-dados/entrada/             base do case (fora do git)
+dados/entrada/             base do case, colada como base_candidato/ (fora do git)
 dados/saida/               resultados
 ```
 

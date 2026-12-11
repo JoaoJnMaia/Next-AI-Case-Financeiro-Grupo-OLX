@@ -99,7 +99,7 @@ class TestLeitores(unittest.TestCase):
                          ("PAG-2026-000004", date(2026, 1, 7), 2))
 
 
-@unittest.skipUnless((L.ENTRADA / "comprovantes").exists(), "base não está em dados/entrada")
+@unittest.skipUnless((L.ENTRADA / "comprovantes").exists(), "base não está em dados/entrada/base_candidato")
 class TestBaseReal(unittest.TestCase):
     def test_carrega_todos_os_formatos(self):
         regs = L.carregar_comprovantes()

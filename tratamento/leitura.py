@@ -21,7 +21,23 @@ from pathlib import Path
 import openpyxl
 
 RAIZ = Path(__file__).resolve().parent.parent
-ENTRADA = RAIZ / "dados" / "entrada"
+
+
+def _localizar_base(pasta: Path = RAIZ / "dados" / "entrada") -> Path:
+    """
+    A base é colada como veio do zip: dados/entrada/base_candidato/. Para não depender do nome, vale
+    qualquer subpasta que tenha comprovantes/ (ou a base direto em dados/entrada/).
+    """
+    if (pasta / "comprovantes").is_dir():
+        return pasta
+    if pasta.is_dir():
+        for sub in sorted(pasta.iterdir()):
+            if (sub / "comprovantes").is_dir():
+                return sub
+    return pasta / "base_candidato"
+
+
+ENTRADA = _localizar_base()
 FUSO_BRASILIA = timezone(timedelta(hours=-3))
 
 # Contador global de defeitos: {"arquivo_tipo: descricao": quantidade}
