@@ -33,10 +33,20 @@ cd Next-AI-Case-Financeiro-Grupo-OLX
 ```
 
 **2. Crie e ative o ambiente virtual**
+
+Windows (PowerShell):
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 ```
+
+> No Windows, use `python` no lugar de `python3` nos comandos seguintes.
 
 **3. Instale as dependências**
 ```bash
