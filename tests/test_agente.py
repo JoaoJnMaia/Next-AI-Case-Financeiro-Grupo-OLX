@@ -86,6 +86,13 @@ class TestPolitica(unittest.TestCase):
         self.assertEqual(r["acao"], "pedir_informacao")
         self.assertIn("mês", r["resposta_rascunho"])
 
+    def test_regra1_exemplo_da_folha_so_para_rh_e_financas(self):
+        # Pedido sem fornecedor: RH/Finanças recebem também o exemplo da folha; as outras áreas, só fornecedor
+        rh, mkt = pedir("preciso de um comprovante", "rui@x"), pedir("preciso de um comprovante", "ana@x")
+        self.assertIn("folha de MM/AAAA", rh["resposta_rascunho"])
+        self.assertLessEqual(rh["resposta_rascunho"].count("\n") + 1, 5)
+        self.assertNotIn("folha", mkt["resposta_rascunho"])
+
     def test_erro_de_grafia_e_valor_aproximado(self):
         r = pedir("Podem mandar o comprovante da Lumem Criativa Ltda paga em 10/03? Foi cerca de R$ 1,0 mil.")
         self.assertEqual((r["acao"], r["protocolo"]), ("enviar", "PAG-2026-000001"))

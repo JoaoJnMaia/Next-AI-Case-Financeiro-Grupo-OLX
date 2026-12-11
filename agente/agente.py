@@ -402,7 +402,7 @@ def o_que_falta(pedido: Pedido, folha: bool = False) -> str:
     return "do mês ou do valor" if folha else "da data ou do valor"
 
 
-def redigir(decisao: Decisao, pedido: Pedido, base: BasePagamentos, nome_solicitante="") -> str:
+def redigir(decisao: Decisao, pedido: Pedido, base: BasePagamentos, nome_solicitante="", area=None) -> str:
     ola = f"Olá{', ' + nome_solicitante.split()[0] if nome_solicitante else ''}!"
     if decisao.acao == "enviar":
         p = base.pagamentos[decisao.protocolo]
@@ -415,9 +415,13 @@ def redigir(decisao: Decisao, pedido: Pedido, base: BasePagamentos, nome_solicit
         # Cada mensagem é um pedido novo (sem memória): pedimos o pedido completo numa única mensagem.
         unica = "Para resolver de primeira, envie o pedido completo em uma única mensagem, por exemplo:"
         if not pedido.fornecedores:
+            exemplo = "\"Comprovante da [nome do fornecedor], pago em DD/MM/AAAA, valor R$ 0.000,00\""
+            if area in AREAS_FOLHA:   # regra 1: só RH e Finanças veem a folha como opção
+                return (f"{ola} Para localizar o comprovante, preciso do nome do fornecedor e da data ou do valor "
+                        f"do pagamento. Se for a folha de pagamento, basta o mês.\n{unica}\n{exemplo}\n"
+                        f"ou \"Comprovante da folha de MM/AAAA\"")
             return (f"{ola} Para localizar o comprovante, preciso do nome do fornecedor e da data ou do valor "
-                    f"do pagamento.\n{unica}\n\"Comprovante da [nome do fornecedor], pago em DD/MM/AAAA, "
-                    f"valor R$ 0.000,00\"")
+                    f"do pagamento.\n{unica}\n{exemplo}")
         folha = pedido.nome_citado == NOME_FOLHA
         falta = o_que_falta(pedido, folha)
         if folha:
@@ -533,7 +537,7 @@ def _concluir(id_pedido, pedido: Pedido, email_solicitante, base: BasePagamentos
     solicitante = base.solicitantes.get(sem_acento(email_solicitante or ""), {})
     if decisao is None:
         decisao = decidir(pedido, solicitante.get("area"), base)
-        decisao.resposta = redigir(decisao, pedido, base, solicitante.get("nome", ""))
+        decisao.resposta = redigir(decisao, pedido, base, solicitante.get("nome", ""), solicitante.get("area"))
     return {"id_pedido": id_pedido, "acao": decisao.acao, "protocolo": decisao.protocolo,
             "arquivo": decisao.arquivo, "justificativa": decisao.justificativa,
             "resposta_rascunho": decisao.resposta, "motivo_curto": decisao.motivo_curto}
