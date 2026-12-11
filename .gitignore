@@ -1,0 +1,16 @@
+# Base do case: não republicar (ver README)
+dados/entrada/*
+!dados/entrada/.gitkeep
+
+# Segredos e ambiente
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+
+# Chamados gerados pelo chat de demonstração
+dados/saida/chamados.db
+dados/saida/historico/

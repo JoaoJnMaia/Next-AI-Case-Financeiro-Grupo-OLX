@@ -1,0 +1,24 @@
+defeito,ocorrencias
+agente: centro de custo ausente (usado o padrão do fornecedor - regra 2),1540
+agente: cópias com valores conflitantes (prevalece a via mais recente),5
+agente: data ausente inferida pela sequência do protocolo,1680
+agente: nome do favorecido divergente do cadastro (vale o CNPJ/cadastro),2778
+agente: pagamento com 2ª via (2ª via escolhida),500
+agente: protocolo repetido (cópia/2ª via consolidada em 1 pagamento),1845
+agente: registro sem protocolo mantido como órfão (exige humano),942
+agente: registro sem protocolo reconhecido como cópia (descartado),2
+centro de custo sem prefixo 'CC-' (corrigido),463
+data: ano fora de 2026 (corrigido para 2026),470
+data: data inexistente (ex.: 31/02) - campo descartado,510
+data: formato americano MM/DD (invertido),38
+excel: aba sem cabeçalho de pagamentos (ignorada),9
+excel: data como número serial,15230
+excel: linha de TOTAL (descartada),32
+geral: registro sem nenhum campo identificável (descartado),5
+txt: arquivo em CP1252/Latin-1 (não UTF-8),8
+txt: cabeçalho repetido no meio do arquivo (descartado),9
+txt: linha com separador faltando/sobrando (recuperada por regex),93
+txt: linha de largura fixa truncada (campos finais perdidos),68
+txt: linha vazia ou de TOTAL (descartada),98
+txt: separador '|' duplicado (campo vazio removido),68
+xml: arquivo malformado (lido registro a registro),10
