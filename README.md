@@ -76,7 +76,7 @@ compara os 200 do treino com o gabarito.
 
 **7. Rode os testes**
 ```bash
-python3 -m unittest discover -s tests -t . -v
+python -m unittest discover -s tests -t . -v
 ```
 
 **8. Abra o chat de demonstração**
