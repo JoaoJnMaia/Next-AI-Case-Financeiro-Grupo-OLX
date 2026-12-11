@@ -61,15 +61,15 @@ sem renomear nem mover arquivos:
 dados/entrada/base_candidato/
 ```
 
-**5. Configure o GPT (opcional)**
+**5. Configure o GPT (opcional) - NÃO OBRIGATÓRIO**
 ```bash
 cp .env.example .env             # preencha OPENAI_API_KEY
 ```
 
 **6. Processe os pedidos**
 ```bash
-python3 main.py                  # só regras
-python3 main.py --llm            # regras + GPT como fallback
+python main.py                  # só regras
+python main.py --llm            # regras + GPT como fallback
 ```
 Atende os 8.000 pedidos, grava as predições dos 7.800 sem gabarito em `dados/saida/predicoes.csv` e
 compara os 200 do treino com o gabarito.
@@ -81,7 +81,7 @@ python3 -m unittest discover -s tests -t . -v
 
 **8. Abra o chat de demonstração**
 ```bash
-python3 app.py                   # http://localhost:8000 (outra porta: PORTA=8001)
+python app.py                   # http://localhost:8000 (outra porta: PORTA=8001)
 ```
 Selecione o solicitante e faça pedidos em texto livre ou em massa (até 50). Quando o pedido não pode
 ser atendido, a pessoa escolhe entre cancelar, corrigir ou abrir chamado. Usuários de Finanças veem e
