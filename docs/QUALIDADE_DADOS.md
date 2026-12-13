@@ -60,3 +60,25 @@ Base: 175 arquivos → 149.999 registros lidos (5 linhas em branco descartadas) 
 - A área no CSV, o nome no Slack e a assinatura do e-mail batem 100% com o cadastro de solicitantes. Mesmo
   assim, o agente usa **só o cadastro** para decidir permissão.
 - Todos os 8.000 pedidos têm solicitante cadastrado e id único.
+
+## Impacto no treino
+
+**Data recuperada pelo protocolo.** Os protocolos são sequenciais no tempo. Quando a data de um registro é
+inválida ou está vazia, e o protocolo anterior e o seguinte têm a mesma data, o registro recebe essa data
+(1.680 pagamentos). Sem essa recuperação, 111 das 8.000 decisões mudariam: um pagamento do mês ficaria de fora
+e o agente acharia que existe só um, quando há dois ou mais. No treino, é o que fecha o **PED-6136**, cuja lista
+de pagamentos possíveis inclui um registro com a data vazia no Excel.
+
+**Listas de pagamentos possíveis (`pedir_informacao`).** Nesses pedidos o gabarito traz a lista dos pagamentos
+que o solicitante pode estar pedindo. Das 50 listas do treino, 47 são iguais às do agente. Nas 3 restantes a
+decisão (perguntar) está certa, mas falta um protocolo, que não existe como registro em nenhum dos 175 arquivos:
+aparece apenas, por coincidência, dentro do código de barras de outro pagamento. É limite dos dados, não da regra.
+
+| Pedido | Protocolo ausente da base | Onde os dígitos aparecem |
+| --- | --- | --- |
+| PED-0622 | PAG-2026-070713 | código de barras em `export_banco_091.xml` |
+| PED-4179 | PAG-2026-130957 | códigos de barras em `saida_banco_29.txt` e `lote_202604_35.xml` |
+| PED-6330 | PAG-2026-134454 | código de barras em `pagamentos_mar_29.xml` |
+
+`python main.py` mostra essa conferência na saída e grava a coluna `lista_igual_gabarito` em
+`dados/saida/avaliacao_treino.csv`.

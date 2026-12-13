@@ -29,8 +29,16 @@ def salvar_csv(caminho, linhas, colunas):
         escritor.writerows(linhas)
 
 
+def lista(protocolos: str) -> list:
+    return [p.strip() for p in protocolos.split("|") if p.strip()]
+
+
 def avaliar(resultados, gabarito):
-    """Compara com o gabarito: ação, protocolo (quando enviar/escalar) e arquivo."""
+    """
+    Compara com o gabarito: ação, protocolo (quando enviar/escalar) e arquivo.
+    Em pedir_informacao não há um pagamento escolhido: o gabarito traz a lista dos possíveis, conferida à parte
+    (lista_igual_gabarito), porque a decisão pode estar certa mesmo com a lista incompleta por limite dos dados.
+    """
     linhas, acertos = [], Counter()
     for r in resultados:
         g = gabarito.get(r["id_pedido"])
@@ -39,9 +47,14 @@ def avaliar(resultados, gabarito):
         ok_acao = r["acao"] == g["acao"]
         ok_prot = r["protocolo"] == g["protocolo"] or g["acao"] == "pedir_informacao"
         ok_arq = r["arquivo"] == g["arquivo"] or g["acao"] == "pedir_informacao"
+        lista_ok = ""
+        if g["acao"] == "pedir_informacao":
+            lista_ok = lista(r["protocolo"]) == lista(g["protocolo"])
+            acertos.update(perguntar=1, lista=lista_ok)
         acertos.update(acao=ok_acao, completo=ok_acao and ok_prot and ok_arq)
         linhas.append({**r, "acao_gabarito": g["acao"], "protocolo_gabarito": g["protocolo"],
-                       "arquivo_gabarito": g["arquivo"], "acertou": ok_acao and ok_prot and ok_arq})
+                       "arquivo_gabarito": g["arquivo"], "acertou": ok_acao and ok_prot and ok_arq,
+                       "lista_igual_gabarito": lista_ok})
     return linhas, acertos
 
 
@@ -91,6 +104,8 @@ def main(usar_llm=False):
     print(f"predicoes.csv: {len(predicoes):,} pedidos sem gabarito")
     print(f"Treino: ação correta {acertos['acao']}/{len(linhas)} | ação+protocolo+arquivo "
           f"{acertos['completo']}/{len(linhas)}")
+    print(f"       listas de pagamentos possíveis em pedir_informacao: {acertos['lista']}/{acertos['perguntar']} "
+          "iguais ao gabarito (diferenças em docs/QUALIDADE_DADOS.md)")
     print(f"Concluído em {time.time() - inicio:.1f}s")
 
 
