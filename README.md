@@ -94,6 +94,7 @@ respondem a fila de chamados. Não há login: o solicitante é escolhido numa li
 | --- | --- | --- |
 | `predicoes.csv` | `main.py` | Os 7.800 pedidos sem gabarito: `id_pedido`, `acao`, `protocolo`, `arquivo`, `justificativa`, `resposta_rascunho` |
 | `avaliacao_treino.csv` | `main.py` | Comparação dos 200 pedidos de treino com o gabarito |
+| `conferencia_manual.csv` | revisão manual | 150 pedidos sorteados dos 7.800: ação e justificativa revisadas (150/150 coerentes) |
 | `qualidade_dados.csv` | `main.py` | Defeitos encontrados na base e o tratamento aplicado |
 | `chamados.db` | chat | Fila de chamados do financeiro (SQLite) |
 | `historico/historico_AAAA-MM.csv` | chat | Histórico de atendimentos, um arquivo por mês |

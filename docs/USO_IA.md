@@ -45,6 +45,12 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 Toda sugestão foi validada contra o gabarito de 200 pedidos (`dados/saida/avaliacao_treino.csv`) e pela
 distribuição das ações nos 8.000 pedidos, além dos 59 testes automatizados.
 
+**Revisão manual fora do gabarito.** 150 pedidos sorteados dos 7.800 (semente fixa, proporcional por ação:
+75 `enviar`, 38 `pedir_informacao`, 37 `escalar`). Em cada um, revisei se a ação e a justificativa do agente
+fazem sentido para o texto do pedido e a área do solicitante. Resultado: 150 de 150 coerentes. A lista está em
+`dados/saida/conferencia_manual.csv` (só id, ação e conclusão; a planilha de trabalho, com textos e dados dos
+pagamentos, fica fora do repositório porque reproduz a base).
+
 ## Rastreio do uso do GPT
 
 Cada pedido do chat fica em `dados/saida/historico/historico_AAAA-MM.csv` (um CSV por mês), com a coluna `usou_ia`. Quando o GPT
