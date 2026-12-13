@@ -7,7 +7,7 @@ entre **enviar**, **pedir informação** ou **escalar para o financeiro**, segui
 | --- | --- |
 | Acertos no treino (ação, protocolo e arquivo) | 200/200 |
 | Listas de pagamentos possíveis em `pedir_informacao` iguais ao gabarito | 47/50 (3 protocolos não existem na base; ver [qualidade](docs/QUALIDADE_DADOS.md#impacto-no-treino)) |
-| Tempo para processar 8.000 pedidos | ~13 s |
+| Tempo para processar 8.000 pedidos | ~10 s |
 | Envios sem permissão | 0 |
 | Custo de execução | R$ 0,00 (GPT opcional) |
 

@@ -77,7 +77,8 @@ class BasePagamentos:
         self.fornecedores = {f["cnpj"]: f for f in fornecedores}
         self.por_nome = {chave_nome(f["nome"]): f["cnpj"] for f in fornecedores}
         self.nomes_ordenados = sorted(self.por_nome, key=len, reverse=True)   # mais longo primeiro
-        self.pagamentos = self._consolidar(registros if registros is not None else carregar_comprovantes())
+        self._cache_parecidos = {}   # nome -> nomes parecidos do cadastro (a comparação é cara e os nomes se repetem)
+        self.pagamentos =self._consolidar(registros if registros is not None else carregar_comprovantes())
         self.por_fornecedor = defaultdict(list)
         for p in self.pagamentos.values():
             self.por_fornecedor[p["cnpj"]].append(p)
@@ -89,8 +90,15 @@ class BasePagamentos:
         nome = chave_nome(reg["favorecido"] or "")
         if nome in self.por_nome:
             return self.por_nome[nome]
-        parecido = get_close_matches(nome, self.por_nome, n=1, cutoff=0.9) if nome else []
+        parecido = self.parecidos(nome, n=1, cutoff=0.9) if nome else []
         return self.por_nome[parecido[0]] if parecido else reg["cnpj"]
+
+    def parecidos(self, nome, n, cutoff):
+        """get_close_matches contra o cadastro, com cache: o mesmo nome é comparado com ~1.000 fornecedores uma vez só."""
+        chave = (nome, n, cutoff)
+        if chave not in self._cache_parecidos:
+            self._cache_parecidos[chave] = get_close_matches(nome, self.nomes_ordenados, n=n, cutoff=cutoff)
+        return self._cache_parecidos[chave]
 
     def _consolidar(self, registros):
         grupos = defaultdict(list)
@@ -250,7 +258,7 @@ def extrair_fornecedor(texto, base: BasePagamentos):
         parciais = [n for n in base.nomes_ordenados if f" {alvo} " in f" {n} "]
         if parciais:
             return [base.por_nome[n] for n in parciais], trecho, False
-        parecidos = get_close_matches(alvo, base.nomes_ordenados, n=3, cutoff=0.85)
+        parecidos = base.parecidos(alvo, n=3, cutoff=0.85)
         # A "marca" (1ª palavra) também precisa ser parecida: evita 'Fênix Representações' -> 'Eixo Representações'
         # e 'Jangada' -> 'Vanguarda' (0,75); erros de digitação reais ficam em 0,8 ou mais ('Lumem' -> 'Lumen': 0,8)
         parecidos = [p for p in parecidos
