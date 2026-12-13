@@ -43,7 +43,7 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 ## Validação
 
 Toda sugestão foi validada contra o gabarito de 200 pedidos (`dados/saida/avaliacao_treino.csv`) e pela
-distribuição das ações nos 8.000 pedidos, além dos 59 testes automatizados.
+distribuição das ações nos 8.000 pedidos, além dos 60 testes automatizados.
 
 **Revisão manual fora do gabarito.** 150 pedidos sorteados dos 7.800 (semente fixa, proporcional por ação:
 75 `enviar`, 38 `pedir_informacao`, 37 `escalar`). Em cada um, revisei se a ação e a justificativa do agente

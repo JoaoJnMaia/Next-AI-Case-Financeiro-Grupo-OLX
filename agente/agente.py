@@ -359,6 +359,14 @@ def decidir(pedido: Pedido, area: str | None, base: BasePagamentos) -> Decisao:
                        "pagamento pedido; escalar para validação do financeiro.",
                        motivo_curto=f"Encontrei um pagamento possível, mas o comprovante está sem {campos} "
                                     "registrado; o financeiro precisa confirmar.")
+    # Data deduzida pelo protocolo vizinho serve para enxergar ambiguidade (perguntar), nunca para enviar:
+    # o comprovante sairia com uma data que não está no arquivo. Humano confirma.
+    if pag.get("data_inferida"):
+        return Decisao("escalar", pag["protocolo"], pag["arquivo"],
+                       "Único candidato tem a data deduzida pela sequência do protocolo (data ausente ou inválida "
+                       "no comprovante); escalar para validação do financeiro.",
+                       motivo_curto="Encontrei um pagamento possível, mas a data no comprovante está danificada; "
+                                    "o financeiro precisa confirmar.")
     cc = pag["centro_custo"]
     dono = base.centros.get(cc)
     # Regra 1: folha só para RH e Finanças

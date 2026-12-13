@@ -67,7 +67,8 @@ Base: 175 arquivos → 149.999 registros lidos (5 linhas em branco descartadas) 
 inválida ou está vazia, e o protocolo anterior e o seguinte têm a mesma data, o registro recebe essa data
 (1.680 pagamentos). Sem essa recuperação, 111 das 8.000 decisões mudariam: um pagamento do mês ficaria de fora
 e o agente acharia que existe só um, quando há dois ou mais. No treino, é o que fecha o **PED-6136**, cuja lista
-de pagamentos possíveis inclui um registro com a data vazia no Excel.
+de pagamentos possíveis inclui um registro com a data vazia no Excel. A data deduzida só amplia a lista de
+pagamentos possíveis: um comprovante nunca é enviado com base nela (escala para o financeiro confirmar).
 
 **Listas de pagamentos possíveis (`pedir_informacao`).** Nesses pedidos o gabarito traz a lista dos pagamentos
 que o solicitante pode estar pedindo. Das 50 listas do treino, 47 são iguais às do agente. Nas 3 restantes a

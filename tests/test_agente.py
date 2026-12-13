@@ -112,6 +112,24 @@ class TestPolitica(unittest.TestCase):
         self.assertEqual(r["acao"], "escalar")
         self.assertNotIn("Vanguarda", r["resposta_rascunho"])
 
+    def test_data_deduzida_ajuda_a_perguntar_mas_nunca_envia(self):
+        # PAG-...021 está sem data; o anterior e o seguinte são de 10/03, então a data é deduzida.
+        base = BasePagamentos([registro("PAG-2026-000020", date(2026, 3, 10), 100.0, "1", "CC-MKT-01"),
+                               registro("PAG-2026-000021", None, 200.0, "1", "CC-MKT-01"),
+                               registro("PAG-2026-000022", date(2026, 3, 10), 300.0, "1", "CC-MKT-01")], CADASTROS)
+        self.assertTrue(base.pagamentos["PAG-2026-000021"]["data_inferida"])
+
+        def atende(texto):
+            return atender({"id": "T", "solicitante": "ana@x", "data_hora": "2026-11-10 10:00", "texto": texto}, base)
+        # Pelo mês, a data deduzida coloca o 021 na disputa: são 3 possíveis, então pergunta
+        r = atende("Preciso do comprovante da Lumen Criativa Ltda de março.")
+        self.assertEqual(r["acao"], "pedir_informacao")
+        self.assertIn("PAG-2026-000021", r["protocolo"])
+        # Identificado só ele (pelo valor), não envia com uma data que não está no arquivo
+        r = atende("Preciso do comprovante da Lumen Criativa Ltda (200,00).")
+        self.assertEqual((r["acao"], r["protocolo"]), ("escalar", "PAG-2026-000021"))
+        self.assertIn("data deduzida", r["justificativa"])
+
     def test_regra4_resposta_sem_conta_completa(self):
         r = pedir("Preciso do comprovante da Lumen Criativa Ltda (1.000,00).")
         self.assertNotIn("93339", r["resposta_rascunho"])

@@ -58,6 +58,9 @@ candidato não é revelada.
   motivo e, quando existe, o protocolo e o arquivo já localizados.
 - **Decisão do solicitante**: quando o pedido não pode ser atendido, a pessoa escolhe entre cancelar, corrigir
   ou abrir chamado. Só o chamado chega ao financeiro, que responde pela fila; a escolha fica no histórico.
+- **Data deduzida pelo protocolo**: serve para o agente ver que há mais de um pagamento possível e perguntar.
+  Se o único candidato tem data deduzida, ele não envia (a data não está no arquivo; regra 5, "não aproxime"):
+  escala para o financeiro confirmar. Nos 8.000 pedidos isso não ocorre; a regra garante que nunca ocorra.
 - **Registro sem protocolo** (942 na base): pode ser o pagamento certo, mas a identidade não pode ser provada,
   então nunca é enviado automaticamente.
 - **Rascunho de resposta**: o texto é gerado para revisão. Em produção, o envio pode exigir 1 clique de um analista
