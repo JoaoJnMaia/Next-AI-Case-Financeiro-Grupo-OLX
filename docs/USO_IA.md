@@ -42,7 +42,7 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 ## Validação
 
 Toda sugestão foi validada contra o gabarito de 200 pedidos (`dados/saida/avaliacao_treino.csv`) e pela
-distribuição das ações nos 8.000 pedidos, além dos 49 testes automatizados.
+distribuição das ações nos 8.000 pedidos, além dos 50 testes automatizados.
 
 ## Rastreio do uso do GPT
 
