@@ -130,6 +130,22 @@ class TestPolitica(unittest.TestCase):
         self.assertEqual((r["acao"], r["protocolo"]), ("escalar", "PAG-2026-000021"))
         self.assertIn("data deduzida", r["justificativa"])
 
+    def test_pagamento_sem_valor_conta_quando_o_pedido_nao_cita_valor(self):
+        # O pedido só cita o mês: o PAG-...006 (abril, sem valor no comprovante) continua candidato
+        r = pedir("Preciso do comprovante da Lumen Criativa Ltda de abril.")
+        self.assertIn("PAG-2026-000006", r["protocolo"])
+        # Com um pagamento completo e outro sem valor no mesmo mês, pedido só com o mês -> dois possíveis: pergunta
+        base = BasePagamentos([registro("PAG-2026-000030", date(2026, 9, 1), 2172.05, "1", "CC-MKT-01"),
+                               registro("PAG-2026-000031", date(2026, 9, 22), None, "1", "CC-MKT-01")], CADASTROS)
+        r = atender({"id": "T", "solicitante": "ana@x", "data_hora": "2026-11-10 10:00",
+                     "texto": "Preciso do comprovante da Lumen Criativa Ltda de setembro."}, base)
+        self.assertEqual(r["acao"], "pedir_informacao")
+        self.assertEqual(r["protocolo"], "PAG-2026-000030 | PAG-2026-000031")
+        # Se o pedido cita o valor, o pagamento sem valor não confirma e sai da disputa
+        r = atender({"id": "T", "solicitante": "ana@x", "data_hora": "2026-11-10 10:00",
+                     "texto": "Preciso do comprovante da Lumen Criativa Ltda de setembro, valor 2.172,05."}, base)
+        self.assertEqual((r["acao"], r["protocolo"]), ("enviar", "PAG-2026-000030"))
+
     def test_regra4_resposta_sem_conta_completa(self):
         r = pedir("Preciso do comprovante da Lumen Criativa Ltda (1.000,00).")
         self.assertNotIn("93339", r["resposta_rascunho"])

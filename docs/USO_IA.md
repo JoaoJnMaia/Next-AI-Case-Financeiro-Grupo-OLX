@@ -30,6 +30,7 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 | Similaridade de nomes só pela string inteira | **Rejeitada após teste** | Casou "Fênix Representações" com "Eixo Representações" (fornecedor inexistente). Passou a exigir 1ª palavra parecida |
 | Limite de 0,75 para a 1ª palavra | **Rejeitado após revisão** | O PED-4010 ("Jangada Representações", inexistente) casou com "Vanguarda" (0,75) e o agente perguntou sobre um fornecedor de Finanças a alguém do Comercial. O limite subiu para 0,8: só esse pedido muda e o treino segue 200/200 |
 | Descartar registros sem protocolo | **Rejeitada** | Faria o agente dizer "pagamento único" quando havia outro possível. Viraram órfãos que contam na ambiguidade e vão para humano |
+| Descartar pagamento sem valor sempre que houver outro completo | **Rejeitada após revisão** | No PED-7251 ("de setembro") o agente descartava o pagamento de setembro sem valor e enviava o outro, embora o pedido nem citasse valor. Agora o incompleto só sai da disputa se falta o campo que o pedido informou. Muda 1 decisão (passa a perguntar) e 30 listas nos 7.800; treino segue 200/200 |
 | Inferir data inválida pelo protocolo vizinho | **Aceita** | Os protocolos são sequenciais no tempo. Só infere quando o anterior e o seguinte têm a mesma data |
 | Corrigir ano 2016/2027/2062 para 2026 | **Aceita** | Toda a base é de 2026; a correção é sinalizada no relatório |
 | Flask, pandas e rapidfuzz | **Rejeitadas** | Biblioteca padrão resolve; menos dependências, menos risco na demonstração |
@@ -44,7 +45,7 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 ## Validação
 
 Toda sugestão foi validada contra o gabarito de 200 pedidos (`dados/saida/avaliacao_treino.csv`) e pela
-distribuição das ações nos 8.000 pedidos, além dos 60 testes automatizados.
+distribuição das ações nos 8.000 pedidos, além dos 61 testes automatizados.
 
 **Revisão manual fora do gabarito.** 150 pedidos sorteados dos 7.800 (semente fixa, proporcional por ação:
 75 `enviar`, 38 `pedir_informacao`, 37 `escalar`). Em cada um, revisei se a ação e a justificativa do agente

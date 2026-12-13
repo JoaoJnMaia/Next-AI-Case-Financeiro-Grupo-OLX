@@ -300,8 +300,12 @@ def buscar(pedido: Pedido, base: BasePagamentos):
         candidatos = [p for p in candidatos if p["data"] is None or p["data"] == pedido.data]
     elif pedido.mes:
         candidatos = [p for p in candidatos if p["data"] is None or p["data"].month == pedido.mes]
-    # Se há candidato com todos os campos confirmados, os incompletos saem da disputa
-    completos = [p for p in candidatos if p["valor"] is not None and p["data"] is not None]
+    # Se há candidato que confirma os campos que o PEDIDO informou, os que não confirmam saem da disputa.
+    # Um campo que o pedido não citou não elimina ninguém: "de setembro" mantém o pagamento de setembro sem valor.
+    def confirma(p):
+        return ((pedido.valor is None or p["valor"] is not None)
+                and (not (pedido.data or pedido.mes) or p["data"] is not None))
+    completos = [p for p in candidatos if confirma(p)]
     if completos and (pedido.valor is not None or pedido.data or pedido.mes):
         candidatos = completos
     return sorted(candidatos, key=lambda p: (p["data"] or date.min, p["protocolo"]))
