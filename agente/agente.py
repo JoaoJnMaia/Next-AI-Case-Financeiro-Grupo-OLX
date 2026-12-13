@@ -533,12 +533,49 @@ def data_informada(texto: str, hoje: date | None = None):
     return None, False
 
 
+def expoe_dado_bancario(texto: str, pag: dict) -> bool:
+    """Regra 4: a resposta não pode ter conta completa nem código de barras (nenhuma sequência longa de dígitos)."""
+    sem_permitidos = re.sub(r"PAG-\d{4}-\d{6}|R\$ ?[\d.]+,\d{2}|\d{2}/\d{2}/\d{4}", "", texto)
+    if re.search(r"\d{5,}", sem_permitidos):
+        return True
+    conta = re.sub(r"\D", "", str(pag.get("conta") or ""))
+    return len(conta) > 4 and conta in re.sub(r"\D", "", texto)
+
+
+def trava_final(decisao: Decisao, area: str | None, base: BasePagamentos) -> str | None:
+    """
+    Segunda checagem, escrita à parte de decidir(): nenhum 'enviar' sai sem passar por aqui.
+    Refaz a permissão (regras 1 e 2) direto do cadastro e confere a resposta (regra 4).
+    Devolve o problema encontrado, ou None se o envio pode seguir. Defesa em profundidade:
+    se um dia alguém mudar decidir() e errar, o envio indevido é barrado aqui.
+    """
+    if decisao.acao != "enviar":
+        return None
+    pag = base.pagamentos.get(decisao.protocolo)
+    if pag is None:
+        return "protocolo não existe na base"
+    cc = pag["centro_custo"]
+    permitido = area in AREAS_FOLHA if cc == CC_FOLHA else (area is not None and base.centros.get(cc) == area)
+    if not permitido:
+        return f"área {area} sem permissão para o centro de custo {cc}"
+    if expoe_dado_bancario(decisao.resposta, pag):
+        return "resposta expõe dado bancário"
+    return None
+
+
 def _concluir(id_pedido, pedido: Pedido, email_solicitante, base: BasePagamentos, decisao: Decisao | None = None) -> dict:
-    """Passos comuns a qualquer entrada: área vem do cadastro -> decide -> redige."""
+    """Passos comuns a qualquer entrada: área vem do cadastro -> decide -> redige -> trava final."""
     solicitante = base.solicitantes.get(sem_acento(email_solicitante or ""), {})
+    nome, area = solicitante.get("nome", ""), solicitante.get("area")
     if decisao is None:
-        decisao = decidir(pedido, solicitante.get("area"), base)
-        decisao.resposta = redigir(decisao, pedido, base, solicitante.get("nome", ""), solicitante.get("area"))
+        decisao = decidir(pedido, area, base)
+        decisao.resposta = redigir(decisao, pedido, base, nome, area)
+    problema = trava_final(decisao, area, base)
+    if problema:
+        decisao = Decisao("escalar", decisao.protocolo, decisao.arquivo,
+                          f"Trava final bloqueou o envio ({problema}); escalar para o financeiro.",
+                          motivo_curto="O pedido precisa de uma verificação do financeiro.")
+        decisao.resposta = redigir(decisao, pedido, base, nome, area)
     return {"id_pedido": id_pedido, "acao": decisao.acao, "protocolo": decisao.protocolo,
             "arquivo": decisao.arquivo, "justificativa": decisao.justificativa,
             "resposta_rascunho": decisao.resposta, "motivo_curto": decisao.motivo_curto}

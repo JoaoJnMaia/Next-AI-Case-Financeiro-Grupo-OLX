@@ -14,3 +14,4 @@ __pycache__/
 # Chamados gerados pelo chat de demonstração
 dados/saida/chamados.db
 dados/saida/historico/
+dados/saida/revisao_manual/

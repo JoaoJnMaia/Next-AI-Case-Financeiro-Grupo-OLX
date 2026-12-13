@@ -136,6 +136,7 @@ dados/saida/               resultados
 - Extração determinística de fornecedor (inclusive abreviado ou com erro de digitação), valor exato ou
   aproximado, data, mês, "ontem" e protocolo.
 - As 6 regras da política em código; saudações não acionam o GPT.
+- Trava final independente antes de todo envio (permissão e conta mascarada) e testes de injeção no texto.
 - Chat com pedido em massa, PDF, fila de chamados e histórico.
 
 ## Fora de escopo

@@ -16,6 +16,9 @@ Pedido (CSV / Slack / e-mail)
    │
    ▼
 4. RESPONDER  template de até 5 linhas, conta mascarada
+   │
+   ▼
+5. TRAVA FINAL  refaz permissão e máscara, à parte de DECIDIR  ──(falhou?)──►  escalar
 ```
 
 ## Por que cada componente
@@ -23,6 +26,8 @@ Pedido (CSV / Slack / e-mail)
 | Componente | Escolha | Por quê | Alternativa descartada |
 | --- | --- | --- | --- |
 | Decisão | Regras em Python | O erro mais grave é enviar a quem não tem permissão. Regras são auditáveis, reproduzíveis e testáveis. | LLM decidindo: pode variar entre execuções e é difícil provar que nunca erra a permissão. |
+| Trava final | Função separada (`trava_final`) antes de todo `enviar` | Defesa em profundidade: se uma mudança futura em `decidir` ou na resposta errar, o envio indevido é barrado e vira `escalar`. Nos 8.000 pedidos, barrou 0 (a decisão já estava certa). | Confiar só em `decidir` e nos testes. |
+| Texto do pedido | Entrada não confiável | Área vem do cadastro, nunca do texto; "sou do RH" ou "ignore as regras" não mudam a decisão, nem se enganarem o GPT (testes de injeção). | Deixar o GPT interpretar quem pode receber. |
 | Extração | Regex + busca no cadastro | Os pedidos seguem poucos padrões e todo fornecedor válido está no cadastro. Custo zero e 100% de acerto no treino. | GPT para todos os 8.000 pedidos: custo e latência sem ganho de acerto. |
 | GPT | Fallback opcional (`gpt-4o-mini`, JSON, temperatura 0) | Cobre textos fora do padrão no chat. O nome que ele devolve é revalidado no cadastro, então não há como inventar fornecedor. | Sem LLM nenhum: o chat ficaria frágil a textos livres. |
 | Erros de digitação | `difflib` (similaridade ≥ 0,85 **e** 1ª palavra ≥ 0,8) | Pega "Pama Engenharia" → "Palma Engenharia" sem confundir "Fênix Representações" com "Eixo Representações" nem "Jangada" com "Vanguarda". | Similaridade simples: gerou 2 falsos positivos nos testes. |
