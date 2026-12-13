@@ -25,7 +25,7 @@ Pedido (CSV / Slack / e-mail)
 | Decisão | Regras em Python | O erro mais grave é enviar a quem não tem permissão. Regras são auditáveis, reproduzíveis e testáveis. | LLM decidindo: pode variar entre execuções e é difícil provar que nunca erra a permissão. |
 | Extração | Regex + busca no cadastro | Os pedidos seguem poucos padrões e todo fornecedor válido está no cadastro. Custo zero e 100% de acerto no treino. | GPT para todos os 8.000 pedidos: custo e latência sem ganho de acerto. |
 | GPT | Fallback opcional (`gpt-4o-mini`, JSON, temperatura 0) | Cobre textos fora do padrão no chat. O nome que ele devolve é revalidado no cadastro, então não há como inventar fornecedor. | Sem LLM nenhum: o chat ficaria frágil a textos livres. |
-| Erros de digitação | `difflib` (similaridade ≥ 0,85 **e** 1ª palavra ≥ 0,75) | Pega "Pama Engenharia" → "Palma Engenharia" sem confundir "Fênix Representações" com "Eixo Representações". | Similaridade simples: gerou 2 falsos positivos nos testes. |
+| Erros de digitação | `difflib` (similaridade ≥ 0,85 **e** 1ª palavra ≥ 0,8) | Pega "Pama Engenharia" → "Palma Engenharia" sem confundir "Fênix Representações" com "Eixo Representações" nem "Jangada" com "Vanguarda". | Similaridade simples: gerou 2 falsos positivos nos testes. |
 | Base | Índice em memória (dict) | 150 mil linhas cabem em memória e carregam em ~4 s. | Banco de dados ou vetor: complexidade sem necessidade. |
 | Interface | `http.server` + 1 HTML | Nenhuma dependência extra, então menos coisa pode quebrar na apresentação. | Flask ou Streamlit. |
 | Filtro de saudação | Regex antes do GPT | "Oi" ou "bom dia" não têm dados de pedido; o agente pergunta direto, sem gastar tokens. | Mandar toda mensagem não reconhecida ao GPT. |

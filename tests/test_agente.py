@@ -97,6 +97,19 @@ class TestPolitica(unittest.TestCase):
         r = pedir("Podem mandar o comprovante da Lumem Criativa Ltda paga em 10/03? Foi cerca de R$ 1,0 mil.")
         self.assertEqual((r["acao"], r["protocolo"]), ("enviar", "PAG-2026-000001"))
 
+    def test_marca_diferente_nao_vira_erro_de_grafia(self):
+        # 'Jangada' x 'Vanguarda' tem similaridade 0,75: é outra empresa, não erro de digitação.
+        # Casar os dois faria o agente perguntar sobre um fornecedor de outra área (caso PED-4010).
+        cadastros = ({"CC-FIN-06": "Finanças"},
+                     [{"nome": "Vanguarda Representações S.A.", "cnpj": "9", "cc_padrao": "CC-FIN-06"}],
+                     {"fabio@x": {"nome": "Fábio", "area": "Comercial", "email": "fabio@x"}})
+        base = BasePagamentos([registro("PAG-2026-000010", date(2026, 10, 1), 100.0, "9", "CC-FIN-06"),
+                               registro("PAG-2026-000011", date(2026, 10, 2), 200.0, "9", "CC-FIN-06")], cadastros)
+        r = atender({"id": "T", "solicitante": "fabio@x", "data_hora": "2026-11-10 10:00",
+                     "texto": "Podem enviar o comprovante da Jangada Representações? Foi em outubro."}, base)
+        self.assertEqual(r["acao"], "escalar")
+        self.assertNotIn("Vanguarda", r["resposta_rascunho"])
+
     def test_regra4_resposta_sem_conta_completa(self):
         r = pedir("Preciso do comprovante da Lumen Criativa Ltda (1.000,00).")
         self.assertNotIn("93339", r["resposta_rascunho"])

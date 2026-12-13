@@ -5828,9 +5828,7 @@ PED-4008,enviar,PAG-2026-105382,pagamentos_036.txt,Pagamento identificado apesar
 PED-4009,pedir_informacao,PAG-2026-060170 | PAG-2026-061497 | PAG-2026-062825 | PAG-2026-062826 | PAG-2026-062827 | PAG-2026-063612 | ...,,16 pagamentos diferentes possíveis do mesmo fornecedor; perguntar data ou valor.,"Olá, Patrícia! Encontrei mais de um pagamento possível para este fornecedor; preciso da data exata ou do valor.
 Para resolver de primeira, envie o pedido completo em uma única mensagem, por exemplo:
 ""Comprovante da Tupã Construções EPP, pago em DD/MM/AAAA, valor R$ 0.000,00"""
-PED-4010,pedir_informacao,PAG-2026-133639 | PAG-2026-134317 | PAG-2026-145370 | PAG-2026-146745,,4 pagamentos diferentes possíveis do mesmo fornecedor; perguntar data ou valor.,"Olá, Fábio! Encontrei mais de um pagamento possível para este fornecedor; preciso da data exata ou do valor.
-Para resolver de primeira, envie o pedido completo em uma única mensagem, por exemplo:
-""Comprovante da Vanguarda Representações S.A., pago em DD/MM/AAAA, valor R$ 0.000,00"""
+PED-4010,escalar,,,Fornecedor citado não consta no cadastro nem nos comprovantes; escalar para o financeiro.,"Olá, Fábio! Seu pedido foi encaminhado ao time financeiro, que vai retornar em breve."
 PED-4011,enviar,PAG-2026-054898,Controle de pagamentos v10.xlsx,Pagamento único identificado; solicitante é da área dona do centro de custo.,"Olá, Aline! Segue o comprovante do pagamento a Ipê Assessoria ME, de 23/04/2026, no valor de R$ 2.022,09 (PIX; conta final 6017). Protocolo PAG-2026-054898."
 PED-4012,pedir_informacao,PAG-2026-105868 | PAG-2026-107184 | PAG-2026-107933 | PAG-2026-108620 | PAG-2026-113260,,5 pagamentos diferentes possíveis do mesmo fornecedor; perguntar data ou valor.,"Olá, Gustavo! Encontrei mais de um pagamento possível para este fornecedor; preciso da data exata ou do valor.
 Para resolver de primeira, envie o pedido completo em uma única mensagem, por exemplo:

@@ -252,8 +252,9 @@ def extrair_fornecedor(texto, base: BasePagamentos):
             return [base.por_nome[n] for n in parciais], trecho, False
         parecidos = get_close_matches(alvo, base.nomes_ordenados, n=3, cutoff=0.85)
         # A "marca" (1ª palavra) também precisa ser parecida: evita 'Fênix Representações' -> 'Eixo Representações'
+        # e 'Jangada' -> 'Vanguarda' (0,75); erros de digitação reais ficam em 0,8 ou mais ('Lumem' -> 'Lumen': 0,8)
         parecidos = [p for p in parecidos
-                     if SequenceMatcher(None, alvo.split()[0], p.split()[0]).ratio() >= 0.75]
+                     if SequenceMatcher(None, alvo.split()[0], p.split()[0]).ratio() >= 0.8]
         if parecidos:
             melhor = SequenceMatcher(None, alvo, parecidos[0]).ratio()
             empatados = [p for p in parecidos if SequenceMatcher(None, alvo, p).ratio() >= melhor - 0.01]

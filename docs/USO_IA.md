@@ -28,6 +28,7 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 | Usar o GPT para decidir a ação de cada pedido | **Rejeitada** | Permissão é regra de negócio crítica: fica em código, testável e auditável |
 | GPT para extrair campos de todos os 8.000 pedidos | **Rejeitada** | A extração por regras já acerta 100% no treino. O GPT ficou só como fallback |
 | Similaridade de nomes só pela string inteira | **Rejeitada após teste** | Casou "Fênix Representações" com "Eixo Representações" (fornecedor inexistente). Passou a exigir 1ª palavra parecida |
+| Limite de 0,75 para a 1ª palavra | **Rejeitado após revisão** | O PED-4010 ("Jangada Representações", inexistente) casou com "Vanguarda" (0,75) e o agente perguntou sobre um fornecedor de Finanças a alguém do Comercial. O limite subiu para 0,8: só esse pedido muda e o treino segue 200/200 |
 | Descartar registros sem protocolo | **Rejeitada** | Faria o agente dizer "pagamento único" quando havia outro possível. Viraram órfãos que contam na ambiguidade e vão para humano |
 | Inferir data inválida pelo protocolo vizinho | **Aceita** | Os protocolos são sequenciais no tempo. Só infere quando o anterior e o seguinte têm a mesma data |
 | Corrigir ano 2016/2027/2062 para 2026 | **Aceita** | Toda a base é de 2026; a correção é sinalizada no relatório |
@@ -42,7 +43,7 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 ## Validação
 
 Toda sugestão foi validada contra o gabarito de 200 pedidos (`dados/saida/avaliacao_treino.csv`) e pela
-distribuição das ações nos 8.000 pedidos, além dos 50 testes automatizados.
+distribuição das ações nos 8.000 pedidos, além dos 51 testes automatizados.
 
 ## Rastreio do uso do GPT
 
