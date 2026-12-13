@@ -212,6 +212,9 @@ class TestExtracao(unittest.TestCase):
     def test_valores(self):
         self.assertEqual(extrair_valor("pagamento de R$ 2.289,30 para"), (2289.30, False))
         self.assertEqual(extrair_valor("uns R$ 15,4 mil"), (15400.0, True))
+        self.assertEqual(extrair_valor("valor 5470,25."), (5470.25, False))          # sem ponto de milhar
+        self.assertEqual(extrair_valor("R$1254723,42"), (1254723.42, False))
+        self.assertEqual(extrair_valor("pago em 22/07/2026"), (None, False))          # data não vira valor
 
     def test_datas(self):
         self.assertEqual(extrair_data("feito em 2026-05-07", None), (date(2026, 5, 7), None))

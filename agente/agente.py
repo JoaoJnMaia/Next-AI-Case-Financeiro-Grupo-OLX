@@ -200,7 +200,8 @@ def extrair_valor(texto):
     """Retorna (valor, aproximado). '1.234,56' é exato; 'uns R$ 8,2 mil' é aproximado."""
     if m := re.search(r"(\d+(?:,\d+)?)\s*mil\b", texto):
         return float(m[1].replace(",", ".")) * 1000, True
-    if m := re.search(r"(?<![\d/.-])(\d{1,3}(?:\.\d{3})*,\d{2})(?!\d)", texto):
+    # Com ou sem ponto de milhar: '5.470,25' e '5470,25' são o mesmo valor
+    if m := re.search(r"(?<![\d/.-])((?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})(?!\d)", texto):
         return float(m[1].replace(".", "").replace(",", ".")), False
     return None, False
 
