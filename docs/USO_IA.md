@@ -37,6 +37,7 @@ Prompts resumidos e editados para clareza; a intenção de cada um foi mantida.
 | Mensagens de recusa citando quais áreas podem receber | **Rejeitada** | Revelaria informação interna; a resposta diz só que o acesso é restrito |
 | Histórico com uso de IA, tokens, custo e escolha do solicitante | **Aceita** | Permite auditar quando a API foi chamada, quanto custou e se o caso virou chamado |
 | Chamar o GPT para qualquer mensagem não reconhecida | **Rejeitada após teste** | Um "Oi" gastou tokens. Agora o GPT só é chamado se a mensagem tiver pistas de pedido |
+| GPT só copiar o nome como foi escrito | **Rejeitada após teste** | "Pampaas colusoins ltda" voltava igual e não existia no cadastro. A instrução passou a pedir a grafia corrigida, sem trocar de empresa nem deduzir nome não escrito: virou "Pampa Soluções Ltda", confirmado no cadastro. "Empresa de limpeza" (sem nome) continua sem fornecedor, e "Jangada" (inexistente) não vira outra empresa |
 | Histórico em Excel formatado (blocos por conversa, cores) | **Aceita e depois rejeitada** | Refazer a planilha a cada pedido não escala a ~8.000/mês. Ficou CSV mensal, só acrescentando linhas |
 | `predicoes.csv` com os 8.000 pedidos | **Rejeitada** | O entregável pede os 7.800 sem gabarito; os 200 do treino ficam em `avaliacao_treino.csv` |
 

@@ -31,7 +31,9 @@ def custo(modelo: str, tokens_entrada: int, tokens_saida: int) -> tuple[float | 
 
 PROMPT = """Você extrai dados de pedidos de comprovante de pagamento (português).
 Responda APENAS um JSON com as chaves:
-  "fornecedor": nome da empresa citada ou null,
+  "fornecedor": nome da empresa citada, com a grafia corrigida em português (letras repetidas, troca de
+                letras, acentos: "Pampaas colucoes" -> "Pampa Soluções"), ou null. Corrija só a escrita do
+                nome que está no texto: nunca troque por outra empresa nem deduza um nome que não foi escrito,
   "valor": número em reais (ex.: 1234.56) ou null,
   "valor_aproximado": true se o valor for aproximado ("uns", "cerca de", "mil"), senão false,
   "data": "AAAA-MM-DD" se houver dia e mês (ano padrão 2026) ou null,
