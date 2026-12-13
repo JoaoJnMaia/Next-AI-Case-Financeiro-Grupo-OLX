@@ -47,7 +47,7 @@ def avaliar(resultados, gabarito):
         ok_acao = r["acao"] == g["acao"]
         ok_prot = r["protocolo"] == g["protocolo"] or g["acao"] == "pedir_informacao"
         ok_arq = r["arquivo"] == g["arquivo"] or g["acao"] == "pedir_informacao"
-        lista_ok = ""
+        lista_ok = "não se aplica"   # enviar/escalar: um protocolo só, conferido em "acertou"
         if g["acao"] == "pedir_informacao":
             lista_ok = lista(r["protocolo"]) == lista(g["protocolo"])
             acertos.update(perguntar=1, lista=lista_ok)
